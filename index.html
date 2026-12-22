@@ -13,40 +13,19 @@ section:not(.hero),footer{padding:75px 0;border-bottom:1px solid #333}h2{font-si
 .hero .intro p{font-size:clamp(14px,1.28vw,21px);color:#403f3d;margin:28px auto 22px;max-width:min(30em,85%);text-wrap:balance}
 #watch{margin:auto;font-size:15px;gap:10px}#watch:hover,.again:hover{color:#c13c00}#watch .circle{width:36px;height:36px}
 .lock{height:var(--u);position:relative;display:grid;place-items:center}
-.lock h1,.lock .symbol{margin-left:-2.6%!important}.lock>*{position:absolute}
+.lock h1,.lock .symbol{margin-left:-2.6%}.lock>*{position:absolute}
 .lock .symbol{width:var(--u);height:72%;background:linear-gradient(90deg,currentColor 26%,transparent 26% 37%,currentColor 37% 63%,transparent 63% 74%,currentColor 74%);transform:translateX(-144%) skew(-21deg);z-index:1}
-.lock h1{left:calc(50% - var(--u)*.68);font-size:calc(var(--u)*.82);letter-spacing:-.064em;margin:0;line-height:1.1}
+.lock h1{left:calc(50% - var(--u)*.68);font-size:calc(var(--u)*.82);letter-spacing:-.064em;line-height:1.1}
 .tool{width:calc(var(--u)*.53);opacity:0;filter:drop-shadow(0 7px 7px #17132126);--d:-1}
 .resolve{--d:1}
-.running .tool{animation:burst 2.7s both}
-.running .resolve{animation-delay:.07s}
-.running .symbol{animation:slideMark 2.7s both}
-.running h1{animation:revealName 2.7s both}
-.running .byline{animation:caption 2.7s both}
 .again,.credit{position:absolute;top:6%;font:12px monospace;letter-spacing:1px;text-transform:uppercase}
 .credit{left:4%}.again{right:4%;display:flex;align-items:center;gap:7px}.again span{font-size:20px}
-@keyframes burst{
-0%,17%{opacity:0;transform:translateX(0) scale(.05)}
-21%{opacity:0;transform:translateX(calc(var(--d)*95%)) scale(.18)}
-32%{opacity:1;transform:translate(calc(var(--d)*275%),-32%) rotate(calc(var(--d)*20deg)) scale(1.13)}
-40%,55%{opacity:1;transform:translate(calc(var(--d)*248%),0%) rotate(calc(var(--d)*12deg)) scale(1)}
-60%{opacity:1;transform:translate(calc(var(--d)*255%),-7%) rotate(calc(var(--d)*14deg))}
-70%,100%{opacity:0;transform:translate(calc(var(--d)*64%),10%) scale(.08)}}
-@keyframes slideMark{
-0%{opacity:0;transform:scale(.65) skew(-21deg)}
-12%{opacity:1;transform:scale(1.06) skew(-21deg)}
-18%,65%{transform:skew(-21deg)}
-74%{transform:scale(.92) skew(-21deg)}
-94%{transform:translateX(-147%) skew(-21deg)}
-100%{transform:translateX(-144%) skew(-21deg)}}
-@keyframes revealName{0%,74%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-12%)}85%{opacity:1}100%{clip-path:inset(0 -5% 0 0);transform:none}}
-@keyframes caption{0%,63%{opacity:0;transform:translateY(8px)}90%,100%{opacity:1;transform:none}}
 @media(max-width:760px){.hero .intro{--u:15vw}.hero .intro p{max-width:76%}.credit,.again{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.running *{animation:none!important}.again{display:none}}
 </style>
 <section class="hero">
 <div id="cover"></div><small class="credit">✳ &nbsp; Zaryab Shah</small>
-<button type="button" class="again" aria-label="Replay Petricore animation" onclick="const el=this.nextElementSibling;el.classList.remove('running');void el.offsetWidth;el.classList.add('running')"><span>↻</span> Replay</button>
+<button type="button" class="again" aria-label="Replay Petricore animation"><span>↻</span> Replay</button>
 <div class="intro running">
 <div class="lock">
 <svg class="tool" viewBox="0 0 100 100" role="img" aria-label="Premiere Pro"><rect width="100" height="100" rx="21" fill="#00005b"/><text x="49" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-size="65" font-weight="bold" letter-spacing="-3" fill="#99f">Pr</text></svg>
@@ -59,7 +38,8 @@ section:not(.hero),footer{padding:75px 0;border-bottom:1px solid #333}h2{font-si
 <path id="blade" d="M50 49C44 46 36 37 36 29a14 14 0 0 1 28 0c0 8-8 17-14 20Z" fill="url(#blue)"/>
 <path d="M50 49C44 46 36 37 36 29a14 14 0 0 1 28 0c0 8-8 17-14 20Z" transform="rotate(120 50 52)" fill="url(#red)"/>
 <path d="M50 49C44 46 36 37 36 29a14 14 0 0 1 28 0c0 8-8 17-14 20Z" transform="rotate(-120 50 52)" fill="url(#gold)"/></svg>
-<i class="symbol" aria-hidden="true"></i><h1>Petricore<em>.</em></h1>
+<svg class="tool" viewBox="0 0 100 100" role="img" aria-label="Adobe Photoshop"><rect width="100" height="100" rx="21" fill="#001e36"/><text x="49" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-size="65" font-weight="bold" letter-spacing="-3" fill="#31a8ff">Ps</text></svg>
+<svg class="tool" viewBox="0 0 100 100" role="img" aria-label="CapCut"><rect width="100" height="100" rx="21" fill="white"/><path d="M88 19L16 63V76H84V63L16 31V24H84V35L16 67M16 35L88 81" fill="none" stroke="#101010" stroke-width="7" stroke-linejoin="round"/></svg><i class="symbol" aria-hidden="true"></i><h1>Petricore<em>.</em></h1>
 </div><div class="byline"><p id="pitch"></p><button class="play" id="watch"></button></div></div>
 <div hidden><small id="counter"></small><div class="arrows"><button id="prev"></button><button id="next"></button></div></div></section>
 
@@ -70,7 +50,44 @@ section:not(.hero),footer{padding:75px 0;border-bottom:1px solid #333}h2{font-si
 <section id="contact"><p>Have a project in mind?</p><h2><a id="mail"></a></h2></section><footer>© Petricore <a href="#">Back to top ↑</a><a href="#admin">Admin</a></footer>
 <dialog id="viewer"><button class="close" aria-label="Close">×</button><div id="media"></div></dialog>
 <dialog id="admin"><button class="close" aria-label="Close">×</button><h3>Studio manager</h3><div id="panel"></div><p id="status" role="status"></p></dialog>
-<script src="config.js"></script><script src="studio.js"></script></html>
+<script>
+(()=>{
+ const intro=document.querySelector('.hero .intro'),motion=matchMedia('(prefers-reduced-motion:reduce)')
+ const tools=intro.querySelectorAll('.tool'),mark=intro.querySelector('.symbol')
+ const clamp=x=>Math.min(1,Math.max(0,x)),out=x=>1-(1-clamp(x))**4
+ let animations=[]
+ function play(){
+   animations.forEach(a=>a.cancel());animations=[]
+   if(motion.matches||!mark.animate)return
+   // A single sampled clock keeps each pose on screen for 1/15 second.
+   function track(el,pose){
+     const frames=Array.from({length:52},(_,f)=>({...pose(f),easing:'steps(1,end)'}))
+     animations.push(el.animate(frames,{duration:3400,fill:'backwards'}))
+   }
+   const blur=v=>'blur('+v.toFixed(2)+'px)'
+   const positions=[[-1.95,.13,-14,1.1],[1.95,-.12,13,1.1],[-1.02,-.36,13,.78],[1.02,.37,-12,.78]]
+   tools.forEach((el,i)=>track(el,f=>{
+     const [x,y,r,size]=positions[i],t=f-7-(i>1?1:0)
+     const distance=n=>out(n/10)+.085*Math.sin(clamp(n/10)*Math.PI)**2+.048*clamp((n-16)/3)**2-1.05*clamp((n-19)/6)**3
+     const d=distance(t),speed=Math.abs(d-distance(t-1)),scale=size*(.33+.67*d)
+     return {opacity:t<=0||t>=25?0:clamp(d*2.3),transform:'translate('+x*d*100/.53+'%,'+(y*d-.21*Math.sin(Math.PI*clamp(t/13)))*100/.53+'%) rotate('+(r*d+Math.sign(x)*35*(1-d))+'deg) scale('+(scale*(1+speed*.75))+','+scale+')',filter:'drop-shadow(0 6px 6px #17132124) '+blur(Math.min(4,speed*11))}
+   }))
+   track(mark,f=>{
+     const move=out((f-33)/15),s=out(f/5)+.1*Math.sin(Math.PI*clamp(f/6))-.12*Math.max(0,1-Math.abs(f-7)/2)+.07*Math.max(0,1-Math.abs(f-9)/3)+.09*Math.max(0,1-Math.abs(f-33)/2)
+     return {opacity:clamp(f/2),marginLeft:(-2.6*move)+"%",transform:'translateX('+(-144*move)+'%) skew(-21deg) scale('+s+')',filter:blur(10*(move-out((f-34)/15)))}
+   })
+   track(intro.querySelector('h1'),f=>{
+     const p=out((f-34)/16)
+     return {opacity:clamp(p*2),transform:'translateX('+(-20*(1-p))+'%)',clipPath:'inset(-10% '+(100-104*p)+'% -10% -2%)',filter:blur((1-p)*4)}
+   })
+   track(intro.querySelector('.byline'),f=>({opacity:clamp((f-36)/11),transform:'translateY('+(14*(1-out((f-36)/13)))+'px)'}))
+ }
+ document.querySelector('.again').onclick=play
+ motion.addEventListener('change',play);play()
+})()
+</script><script src="config.js"></script><script src="studio.js"></script></html>
+
+
 
 
 
