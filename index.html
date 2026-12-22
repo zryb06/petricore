@@ -6,7 +6,63 @@ section:not(.hero),footer{padding:75px 0;border-bottom:1px solid #333}h2{font-si
 @media(max-width:760px){header{height:105px;flex-wrap:wrap;gap:0}nav{order:3;width:100%;justify-content:space-between;gap:6px}.hero{height:65svh;min-height:460px}.intro{top:55%}h1{font-size:19vw}.intro p{max-width:85%}.grid{grid-template-columns:1fr}.controls .line{width:22px;margin:0 6px}.controls small{font-size:10px}.row.heading{align-items:start;flex-direction:column}section:not(.hero),footer{padding:45px 0}.circle{width:44px;height:44px}.logo{font-size:22px}.pill{padding:12px 16px}}
 </style>
 <header><a class="logo" href="#"><i class="mark"></i>Petricore</a><nav><a href="#work">Work</a><a href="#grade">Color lab</a><a href="#services">Services</a><a href="#about">About</a></nav><a class="pill" href="#contact">Let's talk ↗</a></header>
-<section class="hero"><div id="cover" class="art"></div><div class="shade"></div><div class="intro"><small><em>●</em> Independent creative studio</small><h1>Petricore<em>.</em></h1><p id="pitch"></p><button class="play" id="watch"></button></div><div class="controls row"><small id="counter"></small><div class="arrows"><button aria-label="Previous project" id="prev">←</button><button aria-label="Next project" id="next">→</button></div></div></section>
+<style>
+.hero{background:#f3f2ef;color:#100e11;height:clamp(480px,72svh,880px);display:grid;place-items:center;isolation:isolate}
+.hero #cover,.hero .shade,.hero .controls{display:none}
+.hero .intro{position:relative;left:auto;top:auto;transform:none;text-align:center;width:100%;--u:clamp(88px,12vw,190px)}
+.hero .intro p{font-size:clamp(14px,1.28vw,21px);color:#403f3d;margin:28px auto 22px;max-width:min(30em,85%);text-wrap:balance}
+#watch{margin:auto;font-size:15px;gap:10px}#watch:hover,.again:hover{color:#c13c00}#watch .circle{width:36px;height:36px}
+.lock{height:var(--u);position:relative;display:grid;place-items:center}
+.lock h1,.lock .symbol{margin-left:-2.6%!important}.lock>*{position:absolute}
+.lock .symbol{width:var(--u);height:72%;background:linear-gradient(90deg,currentColor 26%,transparent 26% 37%,currentColor 37% 63%,transparent 63% 74%,currentColor 74%);transform:translateX(-144%) skew(-21deg);z-index:1}
+.lock h1{left:calc(50% - var(--u)*.68);font-size:calc(var(--u)*.82);letter-spacing:-.064em;margin:0;line-height:1.1}
+.tool{width:calc(var(--u)*.53);opacity:0;filter:drop-shadow(0 7px 7px #17132126);--d:-1}
+.resolve{--d:1}
+.running .tool{animation:burst 2.7s both}
+.running .resolve{animation-delay:.07s}
+.running .symbol{animation:slideMark 2.7s both}
+.running h1{animation:revealName 2.7s both}
+.running .byline{animation:caption 2.7s both}
+.again,.credit{position:absolute;top:6%;font:12px monospace;letter-spacing:1px;text-transform:uppercase}
+.credit{left:4%}.again{right:4%;display:flex;align-items:center;gap:7px}.again span{font-size:20px}
+@keyframes burst{
+0%,17%{opacity:0;transform:translateX(0) scale(.05)}
+21%{opacity:0;transform:translateX(calc(var(--d)*95%)) scale(.18)}
+32%{opacity:1;transform:translate(calc(var(--d)*275%),-32%) rotate(calc(var(--d)*20deg)) scale(1.13)}
+40%,55%{opacity:1;transform:translate(calc(var(--d)*248%),0%) rotate(calc(var(--d)*12deg)) scale(1)}
+60%{opacity:1;transform:translate(calc(var(--d)*255%),-7%) rotate(calc(var(--d)*14deg))}
+70%,100%{opacity:0;transform:translate(calc(var(--d)*64%),10%) scale(.08)}}
+@keyframes slideMark{
+0%{opacity:0;transform:scale(.65) skew(-21deg)}
+12%{opacity:1;transform:scale(1.06) skew(-21deg)}
+18%,65%{transform:skew(-21deg)}
+74%{transform:scale(.92) skew(-21deg)}
+94%{transform:translateX(-147%) skew(-21deg)}
+100%{transform:translateX(-144%) skew(-21deg)}}
+@keyframes revealName{0%,74%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-12%)}85%{opacity:1}100%{clip-path:inset(0 -5% 0 0);transform:none}}
+@keyframes caption{0%,63%{opacity:0;transform:translateY(8px)}90%,100%{opacity:1;transform:none}}
+@media(max-width:760px){.hero .intro{--u:15vw}.hero .intro p{max-width:76%}.credit,.again{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.running *{animation:none!important}.again{display:none}}
+</style>
+<section class="hero">
+<div id="cover"></div><small class="credit">✳ &nbsp; Zaryab Shah</small>
+<button type="button" class="again" aria-label="Replay Petricore animation" onclick="const el=this.nextElementSibling;el.classList.remove('running');void el.offsetWidth;el.classList.add('running')"><span>↻</span> Replay</button>
+<div class="intro running">
+<div class="lock">
+<svg class="tool" viewBox="0 0 100 100" role="img" aria-label="Premiere Pro"><rect width="100" height="100" rx="21" fill="#00005b"/><text x="49" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-size="65" font-weight="bold" letter-spacing="-3" fill="#99f">Pr</text></svg>
+<svg class="tool resolve" viewBox="0 0 100 100" role="img" aria-label="DaVinci Resolve">
+<defs><linearGradient id="edge" x2=".5" y2="1"><stop stop-color="#60d7f1"/><stop offset=".48" stop-color="#609ad8"/><stop offset=".76" stop-color="#efe360"/><stop offset="1" stop-color="#ec6769"/></linearGradient>
+<radialGradient id="blue" cx=".34" cy=".2" r=".85"><stop stop-color="#95f7ff"/><stop offset="1" stop-color="#1795da"/></radialGradient>
+<radialGradient id="red"><stop stop-color="#ffb184"/><stop offset="1" stop-color="#ec484d"/></radialGradient>
+<radialGradient id="gold"><stop stop-color="#fffcb1"/><stop offset="1" stop-color="#f4cc37"/></radialGradient></defs>
+<rect x="2" y="2" width="96" height="96" rx="24" fill="#202837" stroke="url(#edge)" stroke-width="4"/>
+<path id="blade" d="M50 49C44 46 36 37 36 29a14 14 0 0 1 28 0c0 8-8 17-14 20Z" fill="url(#blue)"/>
+<path d="M50 49C44 46 36 37 36 29a14 14 0 0 1 28 0c0 8-8 17-14 20Z" transform="rotate(120 50 52)" fill="url(#red)"/>
+<path d="M50 49C44 46 36 37 36 29a14 14 0 0 1 28 0c0 8-8 17-14 20Z" transform="rotate(-120 50 52)" fill="url(#gold)"/></svg>
+<i class="symbol" aria-hidden="true"></i><h1>Petricore<em>.</em></h1>
+</div><div class="byline"><p id="pitch"></p><button class="play" id="watch"></button></div></div>
+<div hidden><small id="counter"></small><div class="arrows"><button id="prev"></button><button id="next"></button></div></div></section>
+
 <section id="work"><h2>Selected work<em>.</em></h2><div class="filters"></div><div class="grid"></div></section>
 <section id="grade"><div class="row heading"><h2>Color lab<em>.</em></h2><select style="width:auto;max-width:100%" aria-label="Compare project" id="pick"></select></div><p>Drag the divider to see how the grade changes the mood.</p><div class="compare"><div class="art"></div><div class="art" style="clip-path:inset(0 calc(100% - var(--x)) 0 0)"></div><small class="tag">Before</small><small class="tag" style="left:auto;right:16px">After</small><div class="handle"><b class="circle">↔</b></div><input type="range" aria-label="Before and after split"></div></section>
 <section id="services" class="services"><h2>Services<em>.</em></h2><div class="grid"><article><h3>Video production</h3><p>From the first storyboard to the final shot, we plan and shoot brand films and commercials.</p></article><article><h3>Video editing</h3><p>We cut interviews, product footage and social reels around a clear story and a rhythm that fits the audience.</p></article><article><h3>Color grading</h3><p>We match cameras, balance skin tones and build a consistent look across your campaign.</p></article><article><h3>Digital marketing</h3><p>We develop campaign concepts and test different hooks, formats and calls to action for paid social.</p></article></div></section>
@@ -15,3 +71,6 @@ section:not(.hero),footer{padding:75px 0;border-bottom:1px solid #333}h2{font-si
 <dialog id="viewer"><button class="close" aria-label="Close">×</button><div id="media"></div></dialog>
 <dialog id="admin"><button class="close" aria-label="Close">×</button><h3>Studio manager</h3><div id="panel"></div><p id="status" role="status"></p></dialog>
 <script src="config.js"></script><script src="studio.js"></script></html>
+
+
+
