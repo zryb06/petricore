@@ -1,0 +1,10 @@
+/* Cache only immutable gallery preview clips. Never cache HTML, admin or full MP4 films. */
+const CACHE='petricore-hd-previews-v2';
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('petricore-hd-previews-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const request=event.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin||!(/\/gallery-previews\/[a-z0-9-]+-hd-v2\.webm$/).test(url.pathname))return;
+ event.respondWith((async()=>{let cache;try{cache=await caches.open(CACHE)}catch{return fetch(request)}const key=new Request(url.href);const saved=await cache.match(key);const range=request.headers.get('range');
+ if(saved){if(!range)return saved;const m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m||(!m[1]&&!m[2]))return fetch(request);const blob=await saved.blob(),total=blob.size;let start=m[1]?Number(m[1]):Math.max(0,total-Number(m[2])),end=m[1]&&m[2]?Math.min(total-1,Number(m[2])):total-1;if(start<0||start>=total||end<start)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+total}});return new Response(blob.slice(start,end+1),{status:206,headers:{'Content-Type':'video/webm','Content-Length':String(end-start+1),'Content-Range':`bytes ${start}-${end}/${total}`,'Accept-Ranges':'bytes','Cache-Control':'public, max-age=31536000, immutable'}})}
+ const response=await fetch(request);try{const contents=response.headers.get('content-range')||'',m=/^bytes 0-(\d+)\/(\d+)$/.exec(contents);if(response.status===200||(response.status===206&&m&&Number(m[1])+1===Number(m[2]))){const headers=new Headers(response.headers);headers.delete('Content-Range');headers.set('Cache-Control','public, max-age=31536000, immutable');const copy=new Response(response.clone().body,{status:200,headers});event.waitUntil(cache.put(key,copy).catch(()=>{}))}}catch{}return response;
+ })());
+});
